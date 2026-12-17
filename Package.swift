@@ -14,9 +14,7 @@ let package = Package(
 		)
 	],
 	dependencies: [
-		.package(url: "https://github.com/apple/swift-log.git", from: "1.17.2"),
-		.package(url: "https://github.com/eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-transfer.git", from: "1.0.0"),
-		.package(url: "https://github.com/eu-digital-identity-wallet/eudi-lib-ios-wallet-storage.git", from: "1.0.0"),
+		.package(url: "https://github.com/eu-digital-identity-wallet/eudi-lib-ios-wallet-kit.git", from: "1.4.0", traits: []),
 		.package(url: "https://github.com/leif-ibsen/SwiftHPKE", from: "2.8.0"),
 	],
 	targets: [
@@ -25,10 +23,7 @@ let package = Package(
 		.target(
 			name: "DcApi18013AnnexC",
 			dependencies: [
-				.product(
-					name: "MdocDataTransfer18013", package: "eudi-lib-ios-iso18013-data-transfer"),
-				.product(name: "WalletStorage", package: "eudi-lib-ios-wallet-storage"),
-				.product(name: "Logging", package: "swift-log"),
+				.product(name: "EudiWalletKit", package: "eudi-lib-ios-wallet-kit"),
 				"SwiftHPKE",
 			]),
 		.testTarget(
